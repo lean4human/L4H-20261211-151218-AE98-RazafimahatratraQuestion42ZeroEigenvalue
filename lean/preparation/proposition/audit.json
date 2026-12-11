@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field of order three and both odd residue classes modulo four are included. Odd characteristic excludes characteristic two.",
+      "clause": "odd-prime-power-vertex-domain",
+      "conclusion": "The field and group determine the finite vertex type that indexes the adjacency matrix and its eigenvectors.",
+      "definitions": "The projective special linear group is the quotient of the determinant-one two-by-two matrix group by its center. Vertices are ordered pairs in this quotient.",
+      "dependencies": "Mathlib supplies finite fields, the projective special linear group, the product group and the finite vertex enumeration.",
+      "hypotheses": "Finiteness and odd characteristic impose the exact field restriction used for the family in Section Two.",
+      "nonvacuity": "The order-three field is in the domain, and Remark Four point Three gives a member of the family satisfying the premise.",
+      "quantifiers": "The target ranges over all finite fields of odd characteristic. Their orders are exactly the odd prime powers in the source.",
+      "scope_and_credit": "Section Two defines the family of fields and groups used in the opening sentence of Razafimahatratra’s Question Four point Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient one gives the same upper triangular construction in characteristic three as in every other odd characteristic.",
+      "clause": "projective-transvection",
+      "conclusion": "The quotient image is the element whose conjugates generate the three families in the connection set.",
+      "definitions": "The matrix transvection adds a one in the off-diagonal entry at row zero and column one of the identity and then passes to the central quotient.",
+      "dependencies": "This clause uses the Mathlib special-linear transvection and the quotient homomorphism by the center.",
+      "hypotheses": "The row and column indices are distinct, with coefficient one in the finite field of the preceding clause.",
+      "nonvacuity": "The two determinant-one representatives of the identity class in odd characteristic are scalar. The specified upper triangular matrix is nonscalar.",
+      "quantifiers": "Each field determines one specified projective element, used uniformly for all vertices and all conjugates.",
+      "scope_and_credit": "The choice of the upper triangular matrix is Razafimahatratra’s definition in the first paragraph of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In characteristic three the three displayed expressions coincide for each conjugate. Ordinary set membership counts the pair once.",
+      "clause": "connection-set",
+      "conclusion": "Membership is the union of the three pair families. Each pair has one membership status and yields one adjacency entry.",
+      "definitions": "The three alternatives in the Lean set use the inverse, square and inverse square in the indicated coordinates, matching the orbit-union expression.",
+      "dependencies": "Mathlib’s group powers, inverses and conjugacy predicate supply the operations in the set comprehension.",
+      "hypotheses": "The witness is conjugate in the projective special linear group to the same projective transvection defined for that field.",
+      "nonvacuity": "The fixed projective element is conjugate to itself, so it and its inverse supply a connection for every allowed field.",
+      "quantifiers": "A vertex pair is in the connection set exactly when some conjugate of the fixed element yields one of the three ordered pairs.",
+      "scope_and_credit": "Section Two gives this exact three-family form of the connection set as an alternative to its orbit-union construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is absent from the connection set because each conjugate is nonidentity and the second component is a conjugate or its inverse or square. Odd order keeps that square nonidentity.",
+      "clause": "directed-adjacency",
+      "conclusion": "The matrix represents the paper’s directed adjacency with the source and target order preserved in its indices.",
+      "definitions": "An arc uses the target multiplied on the right by the inverse of the source. The corresponding complex matrix entry is one, with zero elsewhere.",
+      "dependencies": "Matrix is the Mathlib type of complex entries indexed by the vertices, and classical decidability implements the set membership test.",
+      "hypotheses": "Both vertices lie in the same product group. The test uses the connection set constructed from the chosen field and transvection.",
+      "nonvacuity": "A connection from the group identity to the pair consisting of the transvection and its inverse yields a one entry.",
+      "quantifiers": "For every ordered pair of vertices, the first vertex indexes the row and the second indexes the column.",
+      "scope_and_credit": "Section One defines adjacency entries. The proof of Proposition Two point Three in Section Two states the directed arc convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section Two’s symmetric cases in the one residue class modulo four are within the domain, with the antecedent false for such cases.",
+      "clause": "non-diagonalizability-premise",
+      "conclusion": "The identity of the two products matches the paper’s diagonalizability test, and its negation is the antecedent of the frozen implication.",
+      "definitions": "A unit is an invertible square complex matrix. A diagonal matrix is specified by its complex-valued function on the vertex indices.",
+      "dependencies": "Mathlib supplies the matrix ring, the unit predicate and the constructor for diagonal matrices on the finite vertex type.",
+      "hypotheses": "The implication assumes non-diagonalizability of the entire adjacency matrix over the complex numbers.",
+      "nonvacuity": "Remark Four point Three explicitly records non-diagonalizability for order three, and Theorem One point Two provides further examples.",
+      "quantifiers": "The negated condition is existence of an invertible complex matrix and a complex diagonal matrix witnessing the stated identity.",
+      "scope_and_credit": "Section One defines complex diagonalizability and the opening of Razafimahatratra’s Question Four point Two expressly assumes its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conclusion applies to any allowed field meeting the antecedent, including order three. No residue class or computational interval is used to restrict it.",
+      "clause": "zero-eigenvalue-conclusion",
+      "conclusion": "The required nonzero column in the kernel expresses exactly the assertion that zero is an eigenvalue.",
+      "definitions": "Zero is an eigenvalue precisely when multiplication by the adjacency matrix annihilates a nonzero complex column.",
+      "dependencies": "The target uses Mathlib matrix-vector multiplication and pointwise zero on the type of complex vertex functions.",
+      "hypotheses": "The first sentence conditions the conclusion on failure of complex diagonalizability for the full adjacency matrix.",
+      "nonvacuity": "The nonzero requirement excludes the zero vector, which would be annihilated by any matrix and would give no eigenvalue evidence.",
+      "quantifiers": "For each field of the given kind satisfying the antecedent, there exists a nonzero complex vector indexed by its vertices.",
+      "scope_and_credit": "Razafimahatratra asked this conditional existence question in the first sentence. The pinned Trureturing result supplies the kernel vector unconditionally on diagonalizability.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47f86b328890e2ed5db1c007e6575a6a9f1b13e6244fd2cd6429bd131e5cf739",
+  "repository": "lean4human/L4H-20261211-151218-AE98-RazafimahatratraQuestion42ZeroEigenvalue",
+  "reviewer_operation": "site-review-SvBkaeb3KXvGNVjgYiLPWEkpnRSJepb1BvS9TJYIRx8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Question Four point Two presupposes the graph constructed in Section Two and the complex adjacency and diagonalizability definitions of Section One. The frozen statement and Lean definition specify the odd prime power through an odd-characteristic finite field, the central quotient and the chosen projective transvection, all three connection families as a set, and the direction and entries of the adjacency matrix. They preserve the non-diagonalizability premise and assert the existence of a nonzero complex column in the kernel. This accounts for the complete opening sentence. The second sentence explicitly introduces follow-up questions about detecting a failure of diagonalizability at zero and bounding a rank difference for the smaller matrix.",
+  "source_digest": "f3611555e87205aee666a57839843ba00fce0ceff90287159594b4fcfc67089b",
+  "target_id": "proposition"
+}

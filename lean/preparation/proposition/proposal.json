@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q$ be a power of an odd prime, set $G_q=\\operatorname{PSL}_2(\\mathbb{F}_q)$",
+      "id": "odd-prime-power-vertex-domain",
+      "lean_fragment": "∀ (F : Type) [Field F] [Finite F], Odd (ringChar F) →\n    let G := PSL(2, F)\n    let V := G × G\n    letI := Fintype.ofFinite V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $h$ be the image of $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ in $G_q$.",
+      "id": "projective-transvection",
+      "lean_fragment": "let h : G :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_q$ be the set of all pairs\n$$\n(x,x^{-1}),\\qquad (x,x^2),\\qquad (x^{-2},x^{-1})\n$$\nas $x$ ranges over the conjugates of $h$ in $G_q$.",
+      "id": "connection-set",
+      "lean_fragment": "let C : Set V :=\n      {c | ∃ x, IsConj h x ∧\n        (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Cayley digraph $\\Gamma_q$ has vertex set $G_q\\times G_q$ and an arc from $u$ to $v$ precisely when $vu^{-1}\\in C_q$. Its adjacency matrix $A_q$ has rows indexed by the sources and columns indexed by the targets, with entry $1$ on an arc and $0$ otherwise.",
+      "id": "directed-adjacency",
+      "lean_fragment": "let A : Matrix V V ℂ :=\n      open Classical in fun u v => if v * u⁻¹ ∈ C then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digraph is diagonalizable over $\\mathbb{C}$ when its adjacency matrix $A_q$ admits an invertible complex matrix $P$ and a complex diagonal matrix $D$ such that $A_qP=PD$. The question assumes the negation of this condition.",
+      "id": "non-diagonalizability-premise",
+      "lean_fragment": "let diagonalizable : Prop :=\n      open Classical in\n        ∃ (P : Matrix V V ℂ) (d : V → ℂ), IsUnit P ∧ A * P = P * Matrix.diagonal d\n    ¬ diagonalizable →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $\\Gamma_q$ is non-diagonalizable over $\\mathbb{C}$. Must $0$ be an eigenvalue of $A_q$?",
+      "id": "zero-eigenvalue-conclusion",
+      "lean_fragment": "¬ diagonalizable → ∃ f : V → ℂ, f ≠ 0 ∧ A.mulVec f = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-274bf8cfaa2b6f950204b6613ad6a8de20403a89",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition defines the directed graph for every finite field of odd characteristic and expresses the requested eigenvalue through the existence of a nonzero complex vector in the kernel.",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra posed the question in the first sentence of Question Four point Two. The pinned Trureturing theorem proves the stronger assertion that the adjacency matrix is singular for every field in the family.",
+      "motivation": "The question asks whether non-diagonalizability forces the complex adjacency matrix to have zero as an eigenvalue throughout this family of Cayley digraphs.",
+      "statement": "Let $q$ be a power of an odd prime, set $G_q=\\operatorname{PSL}_2(\\mathbb{F}_q)$, and let $h$ be the image of $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ in $G_q$. Let $C_q$ be the set of all pairs\n$$\n(x,x^{-1}),\\qquad (x,x^2),\\qquad (x^{-2},x^{-1})\n$$\nas $x$ ranges over the conjugates of $h$ in $G_q$. The Cayley digraph $\\Gamma_q$ has vertex set $G_q\\times G_q$ and an arc from $u$ to $v$ precisely when $vu^{-1}\\in C_q$. Its adjacency matrix $A_q$ has rows indexed by the sources and columns indexed by the targets, with entry $1$ on an arc and $0$ otherwise.\n\nSuppose $\\Gamma_q$ is non-diagonalizable over $\\mathbb{C}$. Must $0$ be an eigenvalue of $A_q$?",
+      "title": "Razafimahatratra’s question on the zero eigenvalue of a Cayley digraph"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个奇特征有限域构造论文指定的有向图，并用邻接矩阵存在非零复核向量表达零特征值。",
+      "credit": "Andriaherimanana Sarobidy Razafimahatratra 在问题四点二的首句提出此问。已固定的 Trureturing 定理给出了更强的结论，即这族图的邻接矩阵在每个允许的有限域上都奇异。",
+      "motivation": "这道题询问，在这族凯莱有向图中，复邻接矩阵不可对角化时，零是否必为其特征值。",
+      "statement": "令 $q$ 为奇素数的幂，记 $G_q=\\operatorname{PSL}_2(\\mathbb{F}_q)$，并令 $h$ 为 $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 在 $G_q$ 中的像。令 $C_q$ 为下列所有有序对组成的集合\n$$\n(x,x^{-1}),\\qquad (x,x^2),\\qquad (x^{-2},x^{-1})\n$$\n其中 $x$ 遍历 $h$ 在 $G_q$ 中的共轭元。凯莱有向图 $\\Gamma_q$ 的顶点集为 $G_q\\times G_q$，从 $u$ 到 $v$ 有弧当且仅当 $vu^{-1}\\in C_q$。其邻接矩阵 $A_q$ 的行按起点编号、列按终点编号，对应有弧的元素为 $1$，其余为 $0$。\n\n假设 $\\Gamma_q$ 在 $\\mathbb{C}$ 上不可对角化。$0$ 是否必为 $A_q$ 的特征值？",
+      "title": "Razafimahatratra 关于凯莱有向图零特征值的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-151218-AE98-RazafimahatratraQuestion42ZeroEigenvalue",
+  "review_scope": {
+    "boundary_cases": "Order three is included, and the three connection families collapse there as sets. The diagonalizable symmetric cases are still within the domain, where the antecedent is false.",
+    "correspondence": {
+      "conclusion": "The complex adjacency matrix annihilates a nonzero vector of complex numbers indexed by the vertices.",
+      "correspondence": "Finite field cardinality recovers the source parameter, and the Lean connection set, matrix entries, diagonalization equation and kernel condition express the source construction in that order.",
+      "definitions": "Sections One and Two determine the field, central quotient, projective transvection, connection set, orientation and complex adjacency matrix.",
+      "hypotheses": "The field has odd characteristic and is finite. The implication assumes that the whole complex adjacency matrix has no diagonalization.",
+      "reviewer": "site-review-SvBkaeb3KXvGNVjgYiLPWEkpnRSJepb1BvS9TJYIRx8",
+      "scope": "Question Four point Two’s opening sentence is the reviewed proposition. Its second sentence asks about detection at zero and a rank inequality for a smaller matrix, with distinct proof obligations.",
+      "source_statement": "The first sentence of Question Four point Two asks whether zero is an eigenvalue when the Section Two Cayley digraph is non-diagonalizable."
+    },
+    "dependencies": "The target uses Mathlib definitions of field characteristic, matrix groups, transvections and matrices. The pinned Trureturing theorem enters through the separately prepared solution.",
+    "domains": "The graph is indexed by the square of the projective special linear group over an arbitrary finite field of odd characteristic. All spectral statements use complex matrices.",
+    "nonvacuity": "Remark Four point Three records a non-diagonalizable order-three instance. The vector demanded in the conclusion is explicitly nonzero.",
+    "preparer": "site-publication-274bf8cfaa2b6f950204b6613ad6a8de20403a89",
+    "reviewer": "site-review-SvBkaeb3KXvGNVjgYiLPWEkpnRSJepb1BvS9TJYIRx8",
+    "source_sha256": "f3611555e87205aee666a57839843ba00fce0ceff90287159594b4fcfc67089b",
+    "target_digest": "f78a7c7ab2d5e528218497c1b87f1a0158304ac14b047724a752c08ed64710c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andriaherimanana Sarobidy Razafimahatratra"
+    ],
+    "locator": "Section Four, Question Four point Two, opening sentence",
+    "path": "README.md",
+    "prior_credit": "Andriaherimanana Sarobidy Razafimahatratra posed the conditional question in the opening sentence. The pinned Trureturing theorem supplies the complex kernel vector for every finite field of odd characteristic. It applies whenever the premise in the paper holds.",
+    "revision": "274bf8cfaa2b6f950204b6613ad6a8de20403a89",
+    "sha256": "f3611555e87205aee666a57839843ba00fce0ceff90287159594b4fcfc67089b"
+  },
+  "source_digest": "f3611555e87205aee666a57839843ba00fce0ceff90287159594b4fcfc67089b",
+  "sources": {
+    "README.md": {
+      "sha256": "f3611555e87205aee666a57839843ba00fce0ceff90287159594b4fcfc67089b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped MatrixGroups\n\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] [Finite F], Odd (ringChar F) →\n    let G := PSL(2, F)\n    let V := G × G\n    letI := Fintype.ofFinite V\n    let h : G :=\n      (QuotientGroup.mk' (Subgroup.center (SL(2, F))))\n        (Matrix.SpecialLinearGroup.transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (1 : F))\n    let C : Set V :=\n      {c | ∃ x, IsConj h x ∧\n        (c = (x, x⁻¹) ∨ c = (x, x ^ 2) ∨ c = ((x ^ 2)⁻¹, x⁻¹))}\n    let A : Matrix V V ℂ :=\n      open Classical in fun u v => if v * u⁻¹ ∈ C then 1 else 0\n    let diagonalizable : Prop :=\n      open Classical in\n        ∃ (P : Matrix V V ℂ) (d : V → ℂ), IsUnit P ∧ A * P = P * Matrix.diagonal d\n    ¬ diagonalizable → ∃ f : V → ℂ, f ≠ 0 ∧ A.mulVec f = 0\n",
+    "state": "preparing",
+    "target_digest": "f78a7c7ab2d5e528218497c1b87f1a0158304ac14b047724a752c08ed64710c4"
+  },
+  "target_id": "proposition"
+}
