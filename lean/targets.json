@@ -24,6 +24,30 @@
           "value": "肯定答案说明，这一族凯莱有向图中每个不可对角化的成员都有奇异邻接矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Order three is included, and the three connection families collapse there as sets. The diagonalizable symmetric cases are still within the domain, where the antecedent is false.",
+        "correspondence": {
+          "conclusion": "The complex adjacency matrix annihilates a nonzero vector of complex numbers indexed by the vertices.",
+          "correspondence": "Finite field cardinality recovers the source parameter, and the Lean connection set, matrix entries, diagonalization equation and kernel condition express the source construction in that order.",
+          "definitions": "Sections One and Two determine the field, central quotient, projective transvection, connection set, orientation and complex adjacency matrix.",
+          "hypotheses": "The field has odd characteristic and is finite. The implication assumes that the whole complex adjacency matrix has no diagonalization.",
+          "reviewer": "site-review-SvBkaeb3KXvGNVjgYiLPWEkpnRSJepb1BvS9TJYIRx8",
+          "scope": "Question Four point Two’s opening sentence is the reviewed proposition. Its second sentence asks about detection at zero and a rank inequality for a smaller matrix, with distinct proof obligations.",
+          "source_statement": "The first sentence of Question Four point Two asks whether zero is an eigenvalue when the Section Two Cayley digraph is non-diagonalizable."
+        },
+        "dependencies": "The target uses Mathlib definitions of field characteristic, matrix groups, transvections and matrices. The pinned Trureturing theorem enters through the separately prepared solution.",
+        "domains": "The graph is indexed by the square of the projective special linear group over an arbitrary finite field of odd characteristic. All spectral statements use complex matrices.",
+        "evidence": {
+          "audit_sha256": "35d9f30c74d247635c50fc0a700886a9822663a36694aa4c10e7146cbc09439c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47f86b328890e2ed5db1c007e6575a6a9f1b13e6244fd2cd6429bd131e5cf739"
+        },
+        "nonvacuity": "Remark Four point Three records a non-diagonalizable order-three instance. The vector demanded in the conclusion is explicitly nonzero.",
+        "preparer": "site-publication-274bf8cfaa2b6f950204b6613ad6a8de20403a89",
+        "reviewer": "site-review-SvBkaeb3KXvGNVjgYiLPWEkpnRSJepb1BvS9TJYIRx8",
+        "source_sha256": "f3611555e87205aee666a57839843ba00fce0ceff90287159594b4fcfc67089b",
+        "target_digest": "f78a7c7ab2d5e528218497c1b87f1a0158304ac14b047724a752c08ed64710c4"
+      },
       "source": {
         "authors": [
           "Andriaherimanana Sarobidy Razafimahatratra"
@@ -34,7 +58,7 @@
         "revision": "274bf8cfaa2b6f950204b6613ad6a8de20403a89",
         "sha256": "f3611555e87205aee666a57839843ba00fce0ceff90287159594b4fcfc67089b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f78a7c7ab2d5e528218497c1b87f1a0158304ac14b047724a752c08ed64710c4"
     }
   }
